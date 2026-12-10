@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-105922-2EF6-hanna-a124418-mixed-parity-block-partition-product",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every nonnegative integer $n$, let $T(n,k)$ be the number of set partitions of $\\{1,2,\\ldots,n\\}$ having exactly $k$ blocks that contain both an odd integer and an even integer.\n\nLet $S_2(r,i)$ denote the Stirling number of the second kind, counting partitions of an $r$-element set into exactly $i$ nonempty blocks, and define\n$$\nA(r,k)=\\sum_{i=0}^{r}S_2(r,i)\\binom{i}{k}.\n$$\nThis is the triangle OEIS A049020.\n\nProve that for all integers $n\\ge 0$ and $0\\le k\\le\\lfloor n/2\\rfloor$,\n$$\nT(n,k)=k!\\,A\\left(\\left\\lfloor\\frac n2\\right\\rfloor,k\\right)\\,A\\left(\\left\\lfloor\\frac{n+1}2\\right\\rfloor,k\\right).\n$$",
+          "title": "Hanna’s OEIS A124418 conjecture on the product formula for mixed-parity block partitions",
+          "value": "The identity expresses the count of partitions with a prescribed number of mixed-parity blocks in terms of the Stirling-binomial triangle on the even and odd parts of the carrier."
+        },
+        "zh": {
+          "statement": "对每个非负整数 $n$，令 $T(n,k)$ 表示集合 $\\{1,2,\\ldots,n\\}$ 的集合划分中，恰有 $k$ 个块同时包含奇数与偶数的划分数。\n\n令 $S_2(r,i)$ 表示第二类斯特林数，即将一个 $r$ 元集合划分为恰好 $i$ 个非空块的方法数，并定义\n$$\nA(r,k)=\\sum_{i=0}^{r}S_2(r,i)\\binom{i}{k}.\n$$\n这就是 OEIS A049020 三角阵。\n\n证明对所有整数 $n\\ge 0$ 和 $0\\le k\\le\\lfloor n/2\\rfloor$，均有\n$$\nT(n,k)=k!\\,A\\left(\\left\\lfloor\\frac n2\\right\\rfloor,k\\right)\\,A\\left(\\left\\lfloor\\frac{n+1}2\\right\\rfloor,k\\right).\n$$",
+          "title": "Hanna 的 OEIS A124418 集合划分中奇偶混合块的乘积公式猜想",
+          "value": "这一恒等式利用底集的偶数部分和奇数部分各自对应的斯特林数与二项式系数之和，给出恰含指定数量奇偶混合块的集合划分数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A124418, NAME (%N), and FORMULA (%F), the “Conjecture: T(n,k)” paragraph credited to Paul D. Hanna, Nov 08 2006. OFFSET lists 0,5.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna proposed the identity on 8 November 2006. The fixed TrureTuring module at 1161e97e2525bf5f234321685d4420c8c52f30a4 proves the formula on the complete stated range in hanna_a124418, and T_eq_Tfin identifies its parity-split model with the literal set-partition count.",
+        "revision": "2569ea0969c45beec8a83d8da7ed11f44fe9c8c4",
+        "sha256": "81f71d7c5bed9262cc22bc5ced6e3c0a005077d9279c51dec9293573087072be"
+      },
+      "state": "preparing",
+      "target_digest": "262a58e5846b596ce5fc482a73f4e90362043b55a57855a7616d975b88873e91"
+    }
+  }
 }
