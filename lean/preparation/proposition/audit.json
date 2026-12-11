@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty partition has no mixed blocks. Singleton blocks cannot satisfy both parity predicates, so partitions into singletons contribute to k = 0.",
+      "clause": "mixed-block-partition-count",
+      "conclusion": "The filtered block count must equal k exactly, and Fintype.card counts each qualifying set partition once.",
+      "definitions": "Fin n represents the labels 1 through n by x.val + 1. The predicate requires an Odd and an Even witness, and the subtype filters partitions by the count of such blocks.",
+      "dependencies": "Finpartition provides disjoint nonempty blocks covering the carrier. Finset.filter, Odd, Even and Fintype.card express the literal subset and its cardinality.",
+      "hypotheses": "The domain bound appears in the final proposition. The literal count itself is defined for every natural pair n, k and imposes no additional condition on the carrier.",
+      "nonvacuity": "For n = 2 and k = 1, the block containing labels 1 and 2 witnesses a qualifying partition. The finite subtype is an actual count of the source objects.",
+      "quantifiers": "For each natural n and k, the cardinality ranges over partitions of the entire labelled carrier, and the two witnesses for each mixed block range over that same block.",
+      "scope_and_credit": "This is the object in the NAME line of Emeric Deutsch’s OEIS entry. Hanna’s FORMULA conjecture is stated for that same T(n,k).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At r = 0 the empty partition contributes once for i = 0. A partition of a nonempty carrier has at least one nonempty block.",
+      "clause": "second-kind-stirling-number",
+      "conclusion": "The fixed text uses the standard counting definition of the second-kind Stirling numbers named in Hanna’s FORMULA paragraph. That paragraph also gives their standard alternating-sum expression.",
+      "definitions": "SetPartition r is Finpartition of univ on Fin r. The card equality on its parts set is the usual second-kind Stirling count.",
+      "dependencies": "The finite-partition type keeps the blocks nonempty and supplies the finite type used by Fintype.card. No formula for Stirling numbers is assumed in Lean.",
+      "hypotheses": "There is no positivity restriction on r or i. The triangle sum uses the count at all i from zero through r.",
+      "nonvacuity": "For each positive r the all-singleton partition contributes to i = r, so the cardinality has concrete witnesses.",
+      "quantifiers": "For each natural r and i the cardinality runs over partitions of a labelled carrier of size r with exactly i blocks.",
+      "scope_and_credit": "The Stirling number is an ingredient of Hanna’s displayed A049020 definition. The alternating-sum expression identifies the ingredient in the source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The term i = 0 remains present for r = 0. Terms with i less than k contribute zero under the standard binomial convention.",
+      "clause": "a049020-stirling-binomial-sum",
+      "conclusion": "The defined count A(r,k) is exactly the Stirling-binomial expression for OEIS A049020 appearing in the cited FORMULA paragraph.",
+      "definitions": "Each summand is the second-kind Stirling count for i blocks times i.choose k, with i as the upper and k as the lower binomial index.",
+      "dependencies": "The definition uses the partition cardinality stirling2 and the finite sum and Nat.choose operations of Mathlib.",
+      "hypotheses": "The sum is meaningful for all natural r and k. The final product uses it at the two parity-class sizes permitted by the target range.",
+      "nonvacuity": "At r = k = 0, the one term is the empty partition count times the choice of zero blocks, which gives one.",
+      "quantifiers": "For each r and k, the index i ranges over range (r + 1), which contains each natural from zero through r exactly once.",
+      "scope_and_credit": "This is the auxiliary triangle identified as A049020 in Hanna’s conjecture. The source uses n as the first argument of the auxiliary definition and the frozen manuscript uses r.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 0 only k = 0 is admitted, and k equal to n / 2 is included for every n. Odd n uses the ordinary floor.",
+      "clause": "universal-index-range",
+      "conclusion": "The product identity must hold for all admissible indices, including all rows and the endpoints of each row.",
+      "definitions": "Natural-number division by two equals floor(n/2). The type of k already supplies the lower bound zero.",
+      "dependencies": "Only the natural-number order and division operation are needed to state the range. The proof uses the same premise as the upstream product theorem.",
+      "hypotheses": "The sole inequality premise is k ≤ n / 2. There are no parity, positivity, or size preconditions on n.",
+      "nonvacuity": "Every natural n admits k = 0, and n = 2 admits k = 1. The premise therefore reaches both the zero and positive mixed-count cases.",
+      "quantifiers": "The outer binders cover every pair of natural numbers n, k. The implication restricts the asserted equality to pairs on the source triangle.",
+      "scope_and_credit": "The bound is explicit in the OEIS NAME line, and OFFSET with the first example row identifies the starting row as n = 0.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = k = 0 both A049020 factors are A049020(0,0) and the product is one. For odd n, (n + 1) / 2 supplies the larger class.",
+      "clause": "hanna-product-equality",
+      "conclusion": "The asserted direction is the positive equality to the source product with factorial k and two A049020 factors, each with second argument k.",
+      "definitions": "The left side uses the literal mixed-block count. The right factors are k factorial and the Stirling-binomial sum at the even and odd class sizes.",
+      "dependencies": "The target uses the local literal count and local A049020 definitions. The cited upstream hanna_a124418 and T_eq_Tfin supply the separate proof transport.",
+      "hypotheses": "For every n, both floor arguments are natural numbers. The preceding k bound is exactly the stated range of the OEIS triangle.",
+      "nonvacuity": "The source example T(4,1) = 9 gives a concrete positive-index case, and the recorded empty row supplies the zero-index case.",
+      "quantifiers": "The equality is inside the universal quantifier over natural n and k and in the conclusion of the range implication.",
+      "scope_and_credit": "The product conjecture is attributed to Paul D. Hanna on 8 November 2006. TrureTuring is credited separately for the fixed Lean proof and bridge.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty carrier activates the zero binomial term and the zero factorial. Each of the two factors A049020(0,0) equals one.",
+      "clause": "empty-carrier",
+      "conclusion": "Tfin 0 0 counts the unique empty partition and its zero mixed blocks. It is the first entry predicted by the product.",
+      "definitions": "Fin 0 has no elements. Its full Finset is empty and the partition with no nonempty blocks is its unique partition.",
+      "dependencies": "The boundary follows from the ordinary Finpartition and finite-cardinality definitions used in the target.",
+      "hypotheses": "The natural-number binders and inclusive bound allow the case n = 0 without adding an extra assumption.",
+      "nonvacuity": "The empty partition realizes the only instance in row zero. The source’s OFFSET and first listed example row give that single value.",
+      "quantifiers": "The boundary specialization has n = 0. The range hypothesis then gives k = 0 as the only index in the row.",
+      "scope_and_credit": "This is the zero row of A124418. Its explanation in the frozen manuscript makes the stated indexing explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At i = k the diagonal binomial equals one. At i = 0 and k positive, the convention yields zero.",
+      "clause": "binomial-zero-convention",
+      "conclusion": "Any term with i less than k contributes zero to A049020, preserving the full source sum beginning at zero.",
+      "definitions": "Nat.choose is used with i as the upper index and k as the lower index. Its natural-number value is zero if k exceeds i.",
+      "dependencies": "This convention is built into the ordinary Mathlib Nat.choose operation on the summand and requires no hypothesis.",
+      "hypotheses": "The auxiliary definition retains every i from zero through r. Small i can occur even with a positive admissible k.",
+      "nonvacuity": "For instance r = 1 and k = 1 includes both i = 0, whose term vanishes, and i = 1, whose term contributes one.",
+      "quantifiers": "For any natural i, k in the auxiliary formula, the convention applies on each summand when k is greater than i.",
+      "scope_and_credit": "Hanna’s FORMULA uses ordinary C(i,k). The frozen manuscript spells out its standard zero convention.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bff6da52b005f834ba1767696addfdc4a53887cfb2be2d352588e90a43afdc6f",
+  "repository": "lean4human/L4H-20261210-105922-2EF6-hanna-a124418-mixed-parity-block-partition-product",
+  "reviewer_operation": "site-review-KrUrV74FEy038nPE-cjlV8tPHQgXVn2_ZLp_XPZFSEE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The review covers the A124418 NAME count and inclusive index range, OFFSET and first example row, and every component of Hanna’s FORMULA conjecture, including the second-kind Stirling ingredient, the A049020 sum, the factorial and both floor arguments. The original FORMULA also prints the standard alternating-sum description of the same Stirling numbers. The frozen manuscript and Lean express that ingredient by counting partitions with i nonempty blocks. The row polynomial recurrence, sample values, and sequence cross-references are presented as supporting material. The sole explicitly posed question in the archived entry is the product equality.",
+  "source_digest": "81f71d7c5bed9262cc22bc5ced6e3c0a005077d9279c51dec9293573087072be",
+  "target_id": "proposition"
+}
