@@ -24,6 +24,30 @@
           "value": "这一恒等式利用底集的偶数部分和奇数部分各自对应的斯特林数与二项式系数之和，给出恰含指定数量奇偶混合块的集合划分数。"
         }
       },
+      "review": {
+        "boundary_cases": "The unique partition of the empty carrier has no blocks. At n = k = 0, the sum includes S₂(0,0) times choose(0,0), both one, and the factorial is one. For odd n the odd class has one more element. The upper endpoint k = n / 2 is included.",
+        "correspondence": {
+          "conclusion": "The literal cardinality Tfin n k equals the product of Nat.factorial k, A049020 on n / 2, and A049020 on (n + 1) / 2, with k as the second argument of each factor.",
+          "correspondence": "The displayed floors are natural division by two. A049020 uses the Stirling partition cardinality and Nat.choose over range (r + 1). The target puts the literal count on the left and the complete product on the right.",
+          "definitions": "Finpartition of the full Fin n carrier counts unlabelled blocks of a labelled set. The map x.val + 1 gives the source labels, and two existential parity witnesses define a mixed block. The second-kind Stirling numbers count partitions with i blocks.",
+          "hypotheses": "The indices are natural numbers with k at most the floor of n over two. OFFSET and the first example row include n = 0. The A049020 sum includes i = 0 through r and uses the standard zero convention for i.choose k when k exceeds i.",
+          "reviewer": "site-review-KrUrV74FEy038nPE-cjlV8tPHQgXVn2_ZLp_XPZFSEE",
+          "scope": "The frozen proposition is the full product conjecture in Hanna’s FORMULA paragraph. The alternating-sum expression identifies the same second-kind Stirling numbers. The row recurrence, examples, and cross-references are ancillary descriptions of the entry.",
+          "source_statement": "OEIS A124418 NAME fixes the mixed-block count and the triangular range. Paul D. Hanna’s FORMULA paragraph dated 8 November 2006 asks for the product using A049020 and describes its Stirling-binomial sum."
+        },
+        "dependencies": "The target uses only Mathlib finitary partitions, finite cardinality and summation, natural-number parity, binomial coefficients and factorial. The pinned TrureTuring bridge and product theorem are reserved for the separate proof.",
+        "domains": "The carrier is the labelled finite set of integers from 1 through n, represented by Fin n. The parameters n, k, r, and i and the counts, binomial choices, and factors all use natural numbers.",
+        "evidence": {
+          "audit_sha256": "d47572444fa09a76b70bd1b564aaf541fd4db4535dc0f2c61fd3dfa9fea9eb50",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bff6da52b005f834ba1767696addfdc4a53887cfb2be2d352588e90a43afdc6f"
+        },
+        "nonvacuity": "The hypothesis admits k = 0 for every natural n and k = 1 for n = 2. More generally k disjoint odd-even pairs and singleton blocks for all remaining labels realize the prescribed mixed-block count within the stated range.",
+        "preparer": "site-publication-2569ea0969c45beec8a83d8da7ed11f44fe9c8c4",
+        "reviewer": "site-review-KrUrV74FEy038nPE-cjlV8tPHQgXVn2_ZLp_XPZFSEE",
+        "source_sha256": "81f71d7c5bed9262cc22bc5ced6e3c0a005077d9279c51dec9293573087072be",
+        "target_digest": "262a58e5846b596ce5fc482a73f4e90362043b55a57855a7616d975b88873e91"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "2569ea0969c45beec8a83d8da7ed11f44fe9c8c4",
         "sha256": "81f71d7c5bed9262cc22bc5ced6e3c0a005077d9279c51dec9293573087072be"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "262a58e5846b596ce5fc482a73f4e90362043b55a57855a7616d975b88873e91"
     }
   }
