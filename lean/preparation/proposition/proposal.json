@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every nonnegative integer $n$, let $T(n,k)$ be the number of set partitions of $\\{1,2,\\ldots,n\\}$ having exactly $k$ blocks that contain both an odd integer and an even integer.",
+      "id": "mixed-block-partition-count",
+      "lean_fragment": "def HannaA124418.IsMixedBlockFin {n : ℕ} (b : Finset (Fin n)) : Prop :=\n  (∃ x ∈ b, Odd (x.val + 1)) ∧ (∃ x ∈ b, Even (x.val + 1))\n\n/-- Count set partitions with exactly k blocks containing both parities. -/\nnoncomputable def HannaA124418.Tfin (n k : ℕ) : ℕ := by\n  classical\n  exact Fintype.card {P : Finpartition (univ : Finset (Fin n)) //\n    (P.parts.filter HannaA124418.IsMixedBlockFin).card = k}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $S_2(r,i)$ denote the Stirling number of the second kind, counting partitions of an $r$-element set into exactly $i$ nonempty blocks, and define",
+      "id": "second-kind-stirling-number",
+      "lean_fragment": "abbrev HannaA124418.SetPartition (r : ℕ) := Finpartition (univ : Finset (Fin r))\n\n/-- Stirling numbers of the second kind count partitions with exactly i blocks. -/\ndef HannaA124418.stirling2 (r i : ℕ) : ℕ :=\n  Fintype.card {P : HannaA124418.SetPartition r // P.parts.card = i}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nA(r,k)=\\sum_{i=0}^{r}S_2(r,i)\\binom{i}{k}.\n$$\nThis is the triangle OEIS A049020.",
+      "id": "a049020-stirling-binomial-sum",
+      "lean_fragment": "def HannaA124418.A049020 (r k : ℕ) : ℕ :=\n  ∑ i ∈ range (r + 1), HannaA124418.stirling2 r i * i.choose k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for all integers $n\\ge 0$ and $0\\le k\\le\\lfloor n/2\\rfloor$,",
+      "id": "universal-index-range",
+      "lean_fragment": "∀ n k : ℕ, k ≤ n / 2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nT(n,k)=k!\\,A\\left(\\left\\lfloor\\frac n2\\right\\rfloor,k\\right)\\,A\\left(\\left\\lfloor\\frac{n+1}2\\right\\rfloor,k\\right).\n$$",
+      "id": "hanna-product-equality",
+      "lean_fragment": "HannaA124418.Tfin n k = Nat.factorial k * HannaA124418.A049020 (n / 2) k *\n      HannaA124418.A049020 ((n + 1) / 2) k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $n=0$, the carrier is the empty set, which has one partition with zero blocks.",
+      "id": "empty-carrier",
+      "lean_fragment": "exact Fintype.card {P : Finpartition (univ : Finset (Fin n)) //\n    (P.parts.filter HannaA124418.IsMixedBlockFin).card = k}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The usual convention $\\binom{i}{k}=0$ for $k>i$ applies.",
+      "id": "binomial-zero-convention",
+      "lean_fragment": "∑ i ∈ range (r + 1), HannaA124418.stirling2 r i * i.choose k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2569ea0969c45beec8a83d8da7ed11f44fe9c8c4",
+  "reading": {
+    "en": {
+      "contribution": "The displayed product gives the entire triangle on its stated range. The two A049020 factors are evaluated on the even and odd class sizes, and the factorial is the number of ways to pair k marked blocks from each side.",
+      "credit": "Paul D. Hanna contributed the conjecture to Emeric Deutsch’s OEIS entry A124418 on 8 November 2006. The TrureTuring formal proof and literal-count bridge are credited separately to the fixed upstream development.",
+      "motivation": "A124418 refines the Bell count of set partitions by the exact number of blocks meeting both parity classes. The conjecture asks whether the two parity classes contribute through the same Stirling-binomial triangle.",
+      "statement": "For every nonnegative integer $n$, let $T(n,k)$ be the number of set partitions of $\\{1,2,\\ldots,n\\}$ having exactly $k$ blocks that contain both an odd integer and an even integer.\n\nLet $S_2(r,i)$ denote the Stirling number of the second kind, counting partitions of an $r$-element set into exactly $i$ nonempty blocks, and define\n$$\nA(r,k)=\\sum_{i=0}^{r}S_2(r,i)\\binom{i}{k}.\n$$\nThis is the triangle OEIS A049020.\n\nProve that for all integers $n\\ge 0$ and $0\\le k\\le\\lfloor n/2\\rfloor$,\n$$\nT(n,k)=k!\\,A\\left(\\left\\lfloor\\frac n2\\right\\rfloor,k\\right)\\,A\\left(\\left\\lfloor\\frac{n+1}2\\right\\rfloor,k\\right).\n$$",
+      "title": "Hanna’s OEIS A124418 conjecture on the product formula for mixed-parity block partitions"
+    },
+    "zh": {
+      "contribution": "等式覆盖原条目给出的整个三角阵范围。两个 A049020 因子分别取偶数类和奇数类的大小，阶乘给出两类各取 k 个标记块后的配对数。",
+      "credit": "Paul D. Hanna 于 2006 年 11 月 8 日在 Emeric Deutsch 的 OEIS A124418 条目中提出猜想。TrureTuring 的形式化证明及字面计数桥接声明另按固定上游提交署名。",
+      "motivation": "A124418 按同时含奇数和偶数的块数细分贝尔数所计的集合划分。Hanna 猜想这项计数可由奇数与偶数两类各自对应的斯特林数与二项式系数求和得到。",
+      "statement": "对每个非负整数 $n$，令 $T(n,k)$ 表示集合 $\\{1,2,\\ldots,n\\}$ 的集合划分中，恰有 $k$ 个块同时包含奇数与偶数的划分数。\n\n令 $S_2(r,i)$ 表示第二类斯特林数，即将一个 $r$ 元集合划分为恰好 $i$ 个非空块的方法数，并定义\n$$\nA(r,k)=\\sum_{i=0}^{r}S_2(r,i)\\binom{i}{k}.\n$$\n这就是 OEIS A049020 三角阵。\n\n证明对所有整数 $n\\ge 0$ 和 $0\\le k\\le\\lfloor n/2\\rfloor$，均有\n$$\nT(n,k)=k!\\,A\\left(\\left\\lfloor\\frac n2\\right\\rfloor,k\\right)\\,A\\left(\\left\\lfloor\\frac{n+1}2\\right\\rfloor,k\\right).\n$$",
+      "title": "Hanna 的 OEIS A124418 集合划分中奇偶混合块的乘积公式猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-105922-2EF6-hanna-a124418-mixed-parity-block-partition-product",
+  "review_scope": {
+    "boundary_cases": "The unique partition of the empty carrier has no blocks. At n = k = 0, the sum includes S₂(0,0) times choose(0,0), both one, and the factorial is one. For odd n the odd class has one more element. The upper endpoint k = n / 2 is included.",
+    "correspondence": {
+      "conclusion": "The literal cardinality Tfin n k equals the product of Nat.factorial k, A049020 on n / 2, and A049020 on (n + 1) / 2, with k as the second argument of each factor.",
+      "correspondence": "The displayed floors are natural division by two. A049020 uses the Stirling partition cardinality and Nat.choose over range (r + 1). The target puts the literal count on the left and the complete product on the right.",
+      "definitions": "Finpartition of the full Fin n carrier counts unlabelled blocks of a labelled set. The map x.val + 1 gives the source labels, and two existential parity witnesses define a mixed block. The second-kind Stirling numbers count partitions with i blocks.",
+      "hypotheses": "The indices are natural numbers with k at most the floor of n over two. OFFSET and the first example row include n = 0. The A049020 sum includes i = 0 through r and uses the standard zero convention for i.choose k when k exceeds i.",
+      "reviewer": "site-review-KrUrV74FEy038nPE-cjlV8tPHQgXVn2_ZLp_XPZFSEE",
+      "scope": "The frozen proposition is the full product conjecture in Hanna’s FORMULA paragraph. The alternating-sum expression identifies the same second-kind Stirling numbers. The row recurrence, examples, and cross-references are ancillary descriptions of the entry.",
+      "source_statement": "OEIS A124418 NAME fixes the mixed-block count and the triangular range. Paul D. Hanna’s FORMULA paragraph dated 8 November 2006 asks for the product using A049020 and describes its Stirling-binomial sum."
+    },
+    "dependencies": "The target uses only Mathlib finitary partitions, finite cardinality and summation, natural-number parity, binomial coefficients and factorial. The pinned TrureTuring bridge and product theorem are reserved for the separate proof.",
+    "domains": "The carrier is the labelled finite set of integers from 1 through n, represented by Fin n. The parameters n, k, r, and i and the counts, binomial choices, and factors all use natural numbers.",
+    "nonvacuity": "The hypothesis admits k = 0 for every natural n and k = 1 for n = 2. More generally k disjoint odd-even pairs and singleton blocks for all remaining labels realize the prescribed mixed-block count within the stated range.",
+    "preparer": "site-publication-2569ea0969c45beec8a83d8da7ed11f44fe9c8c4",
+    "reviewer": "site-review-KrUrV74FEy038nPE-cjlV8tPHQgXVn2_ZLp_XPZFSEE",
+    "source_sha256": "81f71d7c5bed9262cc22bc5ced6e3c0a005077d9279c51dec9293573087072be",
+    "target_digest": "262a58e5846b596ce5fc482a73f4e90362043b55a57855a7616d975b88873e91"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A124418, NAME (%N), and FORMULA (%F), the “Conjecture: T(n,k)” paragraph credited to Paul D. Hanna, Nov 08 2006. OFFSET lists 0,5.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna proposed the identity on 8 November 2006. The fixed TrureTuring module at 1161e97e2525bf5f234321685d4420c8c52f30a4 proves the formula on the complete stated range in hanna_a124418, and T_eq_Tfin identifies its parity-split model with the literal set-partition count.",
+    "revision": "2569ea0969c45beec8a83d8da7ed11f44fe9c8c4",
+    "sha256": "81f71d7c5bed9262cc22bc5ced6e3c0a005077d9279c51dec9293573087072be"
+  },
+  "source_digest": "81f71d7c5bed9262cc22bc5ced6e3c0a005077d9279c51dec9293573087072be",
+  "sources": {
+    "README.md": {
+      "sha256": "81f71d7c5bed9262cc22bc5ced6e3c0a005077d9279c51dec9293573087072be"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Order.Partition.Finpartition\nimport Mathlib.Data.Fintype.BigOperators\nimport Mathlib.Data.Fintype.Perm\nimport Mathlib.Algebra.Ring.Parity\n\nopen Finset\n\n/-- Set partitions of a labelled set with r elements. -/\nabbrev HannaA124418.SetPartition (r : ℕ) := Finpartition (univ : Finset (Fin r))\n\n/-- Stirling numbers of the second kind count partitions with exactly i blocks. -/\ndef HannaA124418.stirling2 (r i : ℕ) : ℕ :=\n  Fintype.card {P : HannaA124418.SetPartition r // P.parts.card = i}\n\n/-- The Stirling-binomial sum from OEIS A049020. -/\ndef HannaA124418.A049020 (r k : ℕ) : ℕ :=\n  ∑ i ∈ range (r + 1), HannaA124418.stirling2 r i * i.choose k\n\n/-- An index x in Fin n represents the integer x.val + 1. -/\ndef HannaA124418.IsMixedBlockFin {n : ℕ} (b : Finset (Fin n)) : Prop :=\n  (∃ x ∈ b, Odd (x.val + 1)) ∧ (∃ x ∈ b, Even (x.val + 1))\n\n/-- Count set partitions with exactly k blocks containing both parities. -/\nnoncomputable def HannaA124418.Tfin (n k : ℕ) : ℕ := by\n  classical\n  exact Fintype.card {P : Finpartition (univ : Finset (Fin n)) //\n    (P.parts.filter HannaA124418.IsMixedBlockFin).card = k}\n\ndef wishpool_target_prop : Prop :=\n  ∀ n k : ℕ, k ≤ n / 2 →\n    HannaA124418.Tfin n k = Nat.factorial k * HannaA124418.A049020 (n / 2) k *\n      HannaA124418.A049020 ((n + 1) / 2) k\n",
+    "state": "preparing",
+    "target_digest": "262a58e5846b596ce5fc482a73f4e90362043b55a57855a7616d975b88873e91"
+  },
+  "target_id": "proposition"
+}
